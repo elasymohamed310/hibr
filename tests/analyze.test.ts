@@ -67,11 +67,11 @@ describe('live analysis', () => {
   it('runs translation then digest and gives every question an id', async () => {
     const translation = {
       detectedLang: 'en',
-      paragraphs: [{ original: 'Dear Mohamed,', arabic: 'عزيزي محمد،' }],
+      paragraphs: [{ original: 'Dear Sam,', arabic: 'عزيزي سام،' }],
       notes: ['ملاحظة'],
     };
     const digest = {
-      questions: [{ text: 'هل بدأت تتعلم ألماني؟' }],
+      questions: [{ text: 'هل بدأت تتعلم جيتار؟' }],
       news: ['بدأت شغل جديد.'],
       details: [{ type: 'pet', value: 'قطة اسمها مروتشيك' }],
       links: [],
@@ -85,7 +85,7 @@ describe('live analysis', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const result = await analyzeLetter({
-      text: 'Dear Mohamed, I love it.',
+      text: 'Dear Sam, I love it.',
       settings: baseSettings,
       penPal: { name: 'Marta', country: 'Poland' },
     });

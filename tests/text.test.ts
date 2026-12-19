@@ -4,7 +4,7 @@ import { countWords, daysSince, snippet, splitParagraphs, todayIso } from '../sr
 describe('countWords', () => {
   it('counts words in mixed Arabic and English', () => {
     expect(countWords('hello dear friend')).toBe(3);
-    expect(countWords('عزيزي محمد، الشتا وصل')).toBe(4);
+    expect(countWords('عزيزي سام، الشتا وصل')).toBe(4);
     expect(countWords('   ')).toBe(0);
   });
 });

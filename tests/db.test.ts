@@ -20,7 +20,7 @@ const letter: Letter = {
   direction: 'in',
   date: '2026-12-16',
   createdAt: '2026-12-16T10:00:00.000Z',
-  originalText: 'Dear Mohamed, winter is here.',
+  originalText: 'Dear Sam, winter is here.',
   detectedLang: 'en',
   status: 'analyzed',
 };
@@ -59,7 +59,7 @@ describe('pen pals and letters', () => {
       translation: {
         level: 'normal',
         detectedLang: 'en',
-        paragraphs: [{ original: 'Dear Mohamed,', arabic: 'عزيزي محمد،' }],
+        paragraphs: [{ original: 'Dear Sam,', arabic: 'عزيزي سام،' }],
         notes: [],
         createdAt: '2026-12-16T10:00:00.000Z',
       },
@@ -67,7 +67,7 @@ describe('pen pals and letters', () => {
 
     const stored = await db.letters.get('letter_1');
     expect(stored?.originalText).toContain('winter');
-    expect(stored?.translation?.paragraphs[0].arabic).toBe('عزيزي محمد،');
+    expect(stored?.translation?.paragraphs[0].arabic).toBe('عزيزي سام،');
   });
 
   it('deletes a pen pal with their letters', async () => {

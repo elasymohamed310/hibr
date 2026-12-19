@@ -1,9 +1,10 @@
 import type { Digest, Letter, PenPal, Translation } from './types';
 
 /**
- * The bundled demo: one fictional pen pal and two fictional letters, with the
- * translation and digest saved in the app itself. It lets the whole phase-1
- * flow be explored with no API key and no network.
+ * The bundled demo: one invented pen pal and two invented letters, with the
+ * translation and digest saved in the app itself. Every person, place and
+ * event here is fictional, so the whole phase-1 flow can be explored with no
+ * API key and no network.
  */
 
 export const DEMO_PEN_PAL: PenPal = {
@@ -19,7 +20,7 @@ export const DEMO_PEN_PAL: PenPal = {
   demo: true,
 };
 
-const LETTER_ONE_TEXT = `Dear Mohamed,
+const LETTER_ONE_TEXT = `Dear Sam,
 
 Winter finally arrived in Warsaw. Yesterday the whole city turned white in one night, and this morning the trams were late and everyone pretended to be surprised. I love it. I walked to work instead of taking the tram just to hear the snow under my shoes.
 
@@ -31,7 +32,7 @@ I have been listening to the playlist you sent me last month, especially the thi
 
 I also finished a book you would like: "Drive Your Plow Over the Bones of the Dead" by Olga Tokarczuk. It is strange and angry and very funny, and it made me want to live in a forest with animals instead of people.
 
-Three questions for you. How is your military service going, is it as hard as you expected? Did you finish the quality course you told me about in October? And did you listen to the playlist, or did you only save it for later like a good polite person?
+Three questions for you. How did the move go, is the new flat warmer than the old one? Did you finish the little drawing class you signed up for? And did you listen to the playlist, or did you only save it for later like a good polite person?
 
 My sister is getting married in June, in a small village near Białowieża, and I am already afraid of the dancing. If you ever come to Poland, that is the week to come: forest, cake, and a family that will feed you until you cannot move.
 
@@ -40,15 +41,15 @@ Take your time with the answer. I know your days are long.
 Warmly,
 Marta`;
 
-const LETTER_TWO_TEXT = `Dear Mohamed,
+const LETTER_TWO_TEXT = `Dear Sam,
 
 Thank you for the long letter. I read it twice, once quickly on the tram and once slowly at home with tea, which is the correct way.
 
-The thing you wrote about your first week in the service stayed with me. I do not have good advice, only this: the first month is the longest month, and after that the days start to move again.
+The thing you wrote about your week in the mountains stayed with me. I do not have good advice, only this: the first week anywhere new is the longest week, and after that the days start to move again.
 
 Nothing big is happening here. Autumn is doing its usual thing: grey mornings, apples everywhere, and my mother calling to ask if I am eating. I am learning to make sourdough, which means I am now a person with a jar of flour on the counter and opinions about it.
 
-One small question: you said you wanted to learn German. Did you start? Even ten minutes a day counts, and I want to hear one sentence in German in your next letter.
+One small question: you said you wanted to learn the guitar. Did you start? Even ten minutes a day counts, and I want to hear one chord in your next letter.
 
 Write when you can. No pressure.
 
@@ -63,7 +64,7 @@ const LETTER_ONE_TRANSLATION: Translation = {
     '«Krakowski spleen» اسمه معناه «كآبة كراكوف»، وهي أغنية بولندية قديمة.',
   ],
   paragraphs: [
-    { original: 'Dear Mohamed,', arabic: 'عزيزي محمد،' },
+    { original: 'Dear Sam,', arabic: 'عزيزي سام،' },
     {
       original:
         'Winter finally arrived in Warsaw. Yesterday the whole city turned white in one night, and this morning the trams were late and everyone pretended to be surprised. I love it. I walked to work instead of taking the tram just to hear the snow under my shoes.',
@@ -96,9 +97,9 @@ const LETTER_ONE_TRANSLATION: Translation = {
     },
     {
       original:
-        'Three questions for you. How is your military service going, is it as hard as you expected? Did you finish the quality course you told me about in October? And did you listen to the playlist, or did you only save it for later like a good polite person?',
+        'Three questions for you. How did the move go, is the new flat warmer than the old one? Did you finish the little drawing class you signed up for? And did you listen to the playlist, or did you only save it for later like a good polite person?',
       arabic:
-        'تلات أسئلة ليك. الجيش ماشي إزاي، صعب زي ما توقعت؟ خلّصت كورس الجودة اللي قلت لي عليه في أكتوبر؟ وسمعت الپلايليست، ولا حفظتها لوقت تاني زي واحد مؤدب؟',
+        'تلات أسئلة ليك. النقلة مشيت إزاي، الشقة الجديدة أدفى من القديمة؟ خلّصت كلاس الرسم الصغير اللي سجلت فيه؟ وسمعت الپلايليست، ولا حفظتها لوقت تاني زي واحد مؤدب؟',
     },
     {
       original:
@@ -116,8 +117,8 @@ const LETTER_ONE_TRANSLATION: Translation = {
 
 const LETTER_ONE_DIGEST: Digest = {
   questions: [
-    { id: 'demo_q1', text: 'الجيش ماشي إزاي؟ صعب زي ما كنت متوقع؟', answered: false },
-    { id: 'demo_q2', text: 'خلّصت كورس الجودة اللي قلت لها عليه في أكتوبر؟', answered: false },
+    { id: 'demo_q1', text: 'النقلة مشيت إزاي؟ الشقة الجديدة أدفى من القديمة؟', answered: false },
+    { id: 'demo_q2', text: 'خلّصت كلاس الرسم الصغير اللي سجلت فيه؟', answered: false },
     { id: 'demo_q3', text: 'سمعت الپلايليست ولا حفظتها لوقت تاني؟', answered: true },
   ],
   news: [
@@ -158,7 +159,7 @@ const LETTER_TWO_TRANSLATION: Translation = {
   createdAt: '2026-10-28T09:00:00.000Z',
   notes: ['«sourdough» = عجين مخمر طبيعي، بيتعمل من دقيق ومياه ووقت، مش خميرة جاهزة.'],
   paragraphs: [
-    { original: 'Dear Mohamed,', arabic: 'عزيزي محمد،' },
+    { original: 'Dear Sam,', arabic: 'عزيزي سام،' },
     {
       original:
         'Thank you for the long letter. I read it twice, once quickly on the tram and once slowly at home with tea, which is the correct way.',
@@ -167,9 +168,9 @@ const LETTER_TWO_TRANSLATION: Translation = {
     },
     {
       original:
-        'The thing you wrote about your first week in the service stayed with me. I do not have good advice, only this: the first month is the longest month, and after that the days start to move again.',
+        'The thing you wrote about your week in the mountains stayed with me. I do not have good advice, only this: the first week anywhere new is the longest week, and after that the days start to move again.',
       arabic:
-        'اللي كتبته عن أول أسبوع في الجيش فضل معايا. مفيش عندي نصيحة حلوة، بس عندي ده: أول شهر هو أطول شهر، وبعد كده الأيام بتبدأ تتحرك تاني.',
+        'اللي كتبته عن أسبوعك في الجبال فضل معايا. مفيش عندي نصيحة حلوة، بس عندي ده: أول أسبوع في أي مكان جديد هو أطول أسبوع، وبعد كده الأيام بتبدأ تتحرك تاني.',
     },
     {
       original:
@@ -179,9 +180,9 @@ const LETTER_TWO_TRANSLATION: Translation = {
     },
     {
       original:
-        'One small question: you said you wanted to learn German. Did you start? Even ten minutes a day counts, and I want to hear one sentence in German in your next letter.',
+        'One small question: you said you wanted to learn the guitar. Did you start? Even ten minutes a day counts, and I want to hear one chord in your next letter.',
       arabic:
-        'سؤال صغير: قلت إنك عايز تتعلم ألماني. بدأت؟ حتى عشر دقايق في اليوم بتحسب، وعايزة أسمع جملة واحدة بالألماني في رسالتك الجاية.',
+        'سؤال صغير: قلت إنك عايز تتعلم جيتار. بدأت؟ حتى عشر دقايق في اليوم بتحسب، وعايزة أسمع كورد واحد في رسالتك الجاية.',
     },
     {
       original: 'Write when you can. No pressure.',
@@ -192,7 +193,7 @@ const LETTER_TWO_TRANSLATION: Translation = {
 };
 
 const LETTER_TWO_DIGEST: Digest = {
-  questions: [{ id: 'demo2_q1', text: 'بدأت تتعلم ألماني؟', answered: false }],
+  questions: [{ id: 'demo2_q1', text: 'بدأت تتعلم جيتار؟', answered: false }],
   news: [
     'بتتعلم تعمل عيش بعجين مخمر طبيعي.',
     'الخريف بدأ: صباحات رمادية وتفاح كتير، وأمها بتتصل تطمن إنها بتاكل.',
