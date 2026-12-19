@@ -41,6 +41,21 @@ Take your time with the answer. I know your days are long.
 Warmly,
 Marta`;
 
+const DEMO_OUT_TEXT = `Dear Marta,
+
+Thank you for the playlist. I listened to it on the bus with one earphone in, which is the only way to listen to music when the bus is full of people arguing about football.
+
+You asked about my week. I went to the mountains with two friends who both promised to wake up early and neither did. We walked a lot, cooked badly, and I learned that I am afraid of heights in a very loud way. It was the best week I have had this year.
+
+About the guitar: I found my uncle's old one in a cupboard. It has five strings and a broken case, and I want to learn one song before the year ends. I will not tell you which one, because if I fail you will remember.
+
+How is the library? Does Pani Ewa still correct your posture, or has she moved on to your handwriting?
+
+Write when the snow lets you.
+
+Warmly,
+Sam`;
+
 const LETTER_TWO_TEXT = `Dear Sam,
 
 Thank you for the long letter. I read it twice, once quickly on the tram and once slowly at home with tea, which is the correct way.
@@ -236,6 +251,23 @@ export const DEMO_LETTERS: Letter[] = [
     digest: LETTER_TWO_DIGEST,
     analysisSource: 'demo',
     status: 'analyzed',
+    threadId: 'letter_demo_out_1',
+    demo: true,
+  },
+  {
+    // The opening letter of that exchange: Sam wrote first, so it has no
+    // translation and no digest until Marta answers.
+    id: 'letter_demo_out_1',
+    penPalId: DEMO_PEN_PAL.id,
+    direction: 'out',
+    date: '2026-10-20',
+    createdAt: '2026-10-20T09:00:00.000Z',
+    originalText: DEMO_OUT_TEXT,
+    detectedLang: 'en',
+    status: 'draft',
+    threadId: 'letter_demo_out_1',
+    // Sam sent it outside Hibr, and marked it here; Marta's reply followed.
+    sentAt: '2026-10-21T09:00:00.000Z',
     demo: true,
   },
 ];

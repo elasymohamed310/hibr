@@ -6,6 +6,7 @@ import { PageHeader, Card, EmptyState, Chip } from '../components/ui';
 import { IconLetters, IconPlus } from '../components/Icons';
 import { daysSince, formatDate, snippet } from '../lib/text';
 import { lastLetterPhrase, pluralLabel } from '../lib/i18n';
+import { groupThreads } from '../lib/threads';
 
 export function LettersPage() {
   const { t, lang } = useSettings();
@@ -15,7 +16,9 @@ export function LettersPage() {
   const penPals = useLiveQuery(() => db.penPals.toArray(), [], []);
   const penPalById = new Map(penPals.map((penPal) => [penPal.id, penPal]));
 
-  const newest = letters[0];
+  // One card per exchange: your letter and their reply stay together.
+  const threads = groupThreads(letters);
+  const newest = threads[0]?.newest;
 
   return (
     <div>
@@ -32,21 +35,27 @@ export function LettersPage() {
         }
       />
 
-      {letters.length === 0 ? (
+      {threads.length === 0 ? (
         <EmptyState
           icon={<IconLetters className="h-9 w-9" />}
           title={t('letters.empty.title')}
           body={t('letters.empty.body')}
           action={
-            <button type="button" className="btn btn-primary mt-1" onClick={() => navigate('/paste')}>
-              {t('letters.paste')}
-            </button>
+            <div className="mt-1 flex w-full flex-col gap-2">
+              <button type="button" className="btn btn-primary" onClick={() => navigate('/paste')}>
+                {t('letters.paste')}
+              </button>
+              <button type="button" className="btn btn-ghost" onClick={() => navigate('/write')}>
+                {t('letters.start')}
+              </button>
+            </div>
           }
         />
       ) : (
         <ul className="space-y-2.5">
-          {letters.map((letter) => {
-            const penPal = penPalById.get(letter.penPalId);
+          {threads.map((thread) => {
+            const penPal = penPalById.get(thread.penPalId);
+            const letter = thread.newest;
             const paragraphs = letter.translation?.paragraphs ?? [];
             const body =
               paragraphs.find((paragraph) => paragraph.arabic.length > 45)?.arabic ??
@@ -54,7 +63,7 @@ export function LettersPage() {
               letter.originalText;
             const questionCount = letter.digest?.questions.length ?? 0;
             return (
-              <li key={letter.id}>
+              <li key={thread.rootId}>
                 <Link to={`/letter/${letter.id}`} className="block">
                   <Card className="p-3.5 transition hover:border-paper-300 dark:hover:border-ink-600">
                     <div className="mb-1 flex items-baseline justify-between gap-2">
@@ -72,6 +81,13 @@ export function LettersPage() {
                       {snippet(body, 150)}
                     </p>
                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      {thread.state === 'draft' ? <Chip>{t('letters.draft')}</Chip> : null}
+                      {thread.state === 'waiting' ? (
+                        <Chip tone="seal">{t('letters.waiting')}</Chip>
+                      ) : null}
+                      {thread.state === 'replied' && thread.startedByYou ? (
+                        <Chip tone="seal">{t('letters.replied')}</Chip>
+                      ) : null}
                       {questionCount > 0 ? (
                         <Chip tone="seal">{pluralLabel('questions', questionCount, lang)}</Chip>
                       ) : null}
@@ -85,6 +101,17 @@ export function LettersPage() {
           })}
         </ul>
       )}
+
+      {threads.length > 0 ? (
+        <Card className="mt-3 border-dashed p-3.5">
+          <p className="text-[12.5px] leading-relaxed text-ink-500 dark:text-ink-400">
+            {t('letters.startHint')}
+          </p>
+          <Link to="/write" className="btn btn-ghost mt-2 w-full text-[13px]">
+            {t('letters.start')}
+          </Link>
+        </Card>
+      ) : null}
     </div>
   );
 }

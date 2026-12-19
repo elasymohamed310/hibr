@@ -123,6 +123,14 @@
   line-height: 1.85;
 }
 
+/* Your own letter, written in whichever language you chose: each paragraph
+   takes its direction from its first strong character. */
+.letter-body.auto-dir {
+  direction: unset;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
 .arabic-body {
   direction: rtl;
   text-align: right;

@@ -77,9 +77,12 @@ describe('ObservationsSchema', () => {
 });
 
 describe('demo data', () => {
-  it('every demo letter carries a schema-valid translation and digest', () => {
-    expect(DEMO_LETTERS.length).toBe(2);
-    for (const letter of DEMO_LETTERS) {
+  it('every analysed demo letter carries a schema-valid translation and digest', () => {
+    // The demo also ships the letter that opens the exchange, which is your own
+    // words and has nothing to translate until the reply arrives.
+    const analysed = DEMO_LETTERS.filter((letter) => letter.translation && letter.digest);
+    expect(analysed.length).toBe(2);
+    for (const letter of analysed) {
       expect(letter.translation).toBeTruthy();
       expect(letter.digest).toBeTruthy();
       const translation = TranslationSchema.safeParse({

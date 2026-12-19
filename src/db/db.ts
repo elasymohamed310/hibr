@@ -19,6 +19,14 @@ export class HibrDatabase extends Dexie {
       letters: 'id, penPalId, createdAt, direction, status',
       settings: 'key',
     });
+    // v2 adds the exchange a letter belongs to (outbound-first correspondence).
+    // Existing letters keep working: a missing threadId means the letter is
+    // its own exchange.
+    this.version(2).stores({
+      penPals: 'id, name, createdAt',
+      letters: 'id, penPalId, createdAt, direction, status, threadId',
+      settings: 'key',
+    });
   }
 }
 

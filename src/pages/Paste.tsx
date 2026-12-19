@@ -8,11 +8,11 @@ import { PenPalPicker } from '../components/PenPalPicker';
 import { IconCheck, IconSpark } from '../components/Icons';
 import { analyzeLetter, type AnalyzeStep } from '../ai/analyze';
 import { AiError } from '../ai/client';
-import { countWords, newId, todayIso } from '../lib/text';
+import { countWords, newId } from '../lib/text';
 import { detectLanguage } from '../lib/lang';
 import { langLabel } from '../lib/i18n';
 import { demoLetterText, DEMO_PEN_PAL } from '../lib/demo';
-import type { Letter } from '../lib/types';
+import { newInboundLetter } from '../lib/letters';
 
 export function PastePage() {
   const { t, lang, settings } = useSettings();
@@ -72,19 +72,13 @@ export function PastePage() {
         settings,
         onStep: setStep,
       });
-      const letter: Letter = {
-        id: newId('letter'),
+      const letter = newInboundLetter({
+        text,
         penPalId: penPalId as string,
-        direction: 'in',
-        date: todayIso(),
-        createdAt: new Date().toISOString(),
-        originalText: text.trim(),
-        detectedLang: result.translation.detectedLang || detected,
         translation: result.translation,
         digest: result.digest,
         analysisSource: result.source,
-        status: 'analyzed',
-      };
+      });
       await putLetter(letter);
       navigate(`/letter/${letter.id}`, { replace: true });
     } catch (caught) {

@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useSettings } from '../hooks/useSettings';
 import { IconFriends, IconLetters, IconPen, IconSettings } from './Icons';
 
@@ -11,6 +12,13 @@ const TABS = [
 
 export function Layout() {
   const { t } = useSettings();
+  const { pathname } = useLocation();
+
+  // Opening a letter should start at its top, not at the scroll position of
+  // the screen you came from.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="min-h-[100dvh] pb-24">
