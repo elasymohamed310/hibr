@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cairo, self-hosted (no third-party font requests). Variable font: one file
+   per subset covers weights 200-900. */
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/cairo-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E,
+    U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/cairo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/cairo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    @apply bg-paper-50 text-ink-800 antialiased;
+    background-image: radial-gradient(circle at 20% 0%, rgba(156, 90, 60, 0.05), transparent 45%),
+      radial-gradient(circle at 100% 10%, rgba(31, 53, 80, 0.05), transparent 40%);
+    min-height: 100dvh;
+  }
+  html.dark body {
+    @apply bg-ink-900 text-paper-100;
+    background-image: radial-gradient(circle at 20% 0%, rgba(156, 90, 60, 0.08), transparent 45%),
+      radial-gradient(circle at 100% 10%, rgba(93, 118, 145, 0.1), transparent 40%);
+  }
+  /* Arabic text stays readable at small sizes with slightly looser leading. */
+  p,
+  li {
+    line-height: 1.9;
+  }
+  textarea,
+  input,
+  select,
+  button {
+    font-family: inherit;
+  }
+  ::selection {
+    @apply bg-seal/25;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-paper-200 bg-white/85 shadow-[0_1px_0_rgba(31,53,80,0.04)] dark:border-ink-700 dark:bg-ink-800/70;
+  }
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply bg-ink-700 text-paper-50 hover:bg-ink-800 active:bg-ink-900 dark:bg-paper-100 dark:text-ink-900 dark:hover:bg-paper-200;
+  }
+  .btn-ghost {
+    @apply border border-paper-300 bg-transparent text-ink-700 hover:bg-paper-100 dark:border-ink-700 dark:text-paper-200 dark:hover:bg-ink-800;
+  }
+  .btn-quiet {
+    @apply text-ink-500 hover:bg-paper-100 dark:text-ink-400 dark:hover:bg-ink-800;
+  }
+  .field {
+    @apply w-full rounded-xl border border-paper-300 bg-white/90 px-3.5 py-2.5 text-[15px] text-ink-800 outline-none transition placeholder:text-ink-400/70 focus:border-ink-500 focus:ring-2 focus:ring-ink-500/15 dark:border-ink-700 dark:bg-ink-900/60 dark:text-paper-100 dark:placeholder:text-ink-400/70;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink-600 dark:text-paper-200;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-paper-300 bg-paper-100/70 px-2.5 py-1 text-[12px] font-medium text-ink-600 dark:border-ink-700 dark:bg-ink-800 dark:text-paper-200;
+  }
+  .seg {
+    @apply inline-flex rounded-xl border border-paper-200 bg-paper-100/80 p-1 dark:border-ink-700 dark:bg-ink-800/80;
+  }
+  .seg-item {
+    @apply rounded-lg px-3 py-1.5 text-[13px] font-semibold text-ink-500 transition dark:text-ink-400;
+  }
+  .seg-item-active {
+    @apply bg-white text-ink-800 shadow-sm dark:bg-ink-700 dark:text-paper-50;
+  }
+  .linkish {
+    @apply font-semibold text-ink-600 underline decoration-seal/40 decoration-2 underline-offset-4 dark:text-paper-200;
+  }
+}
+
+/* Long-form reading: the Latin original gets a serif face and LTR flow even
+   inside the RTL app. */
+.letter-body {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  direction: ltr;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+
+.arabic-body {
+  direction: rtl;
+  text-align: right;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@keyframes hibr-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-in {
+  animation: hibr-fade 220ms ease-out both;
+}
